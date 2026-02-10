@@ -1,0 +1,11 @@
+[package]
+name = "sz-sdk-core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Rust FFI bindings to the Senzing SDK C library"
+repository = "https://github.com/docktermj/sz-sdk-rust-core"
+authors = ["Michael Dockter <michael@dockter.com>"]
+
+[dependencies]
+sz-sdk = { git = "https://github.com/docktermj/sz-sdk-rust.git", branch = "1-docktermj-1" }
