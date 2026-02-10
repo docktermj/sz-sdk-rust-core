@@ -9,3 +9,6 @@ authors = ["Michael Dockter <michael@dockter.com>"]
 
 [dependencies]
 sz-sdk = { git = "https://github.com/docktermj/sz-sdk-rust.git", branch = "1-docktermj-1" }
+
+[patch."https://github.com/docktermj/sz-sdk-rust.git"]
+sz-sdk = { path = "../sz-sdk-rust" }

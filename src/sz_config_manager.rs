@@ -1,9 +1,27 @@
 use sz_sdk::{SzConfig, SzConfigManager, SzError};
 
-pub struct SzConfigManagerCore {}
+/// Core (local C library) implementation of [`sz_sdk::SzConfigManager`].
+pub struct SzConfigManagerCore {
+    _instance_name: String,
+    _settings: String,
+    _verbose_logging: i64,
+}
+
+impl SzConfigManagerCore {
+    pub fn new(instance_name: &str, settings: &str, verbose_logging: i64) -> Self {
+        Self {
+            _instance_name: instance_name.to_string(),
+            _settings: settings.to_string(),
+            _verbose_logging: verbose_logging,
+        }
+    }
+}
 
 impl SzConfigManager for SzConfigManagerCore {
-    fn create_config_from_config_id(&self, _config_id: i64) -> Result<Box<dyn SzConfig>, SzError> {
+    fn create_config_from_config_id(
+        &self,
+        _config_id: i64,
+    ) -> Result<Box<dyn SzConfig>, SzError> {
         todo!()
     }
 

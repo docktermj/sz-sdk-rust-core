@@ -1,6 +1,17 @@
 use sz_sdk::{SzConfig, SzError};
 
-pub struct SzConfigCore {}
+/// Core (local C library) implementation of [`sz_sdk::SzConfig`].
+pub struct SzConfigCore {
+    _config_handle: usize,
+}
+
+impl SzConfigCore {
+    pub fn new(config_handle: usize) -> Self {
+        Self {
+            _config_handle: config_handle,
+        }
+    }
+}
 
 impl SzConfig for SzConfigCore {
     fn export_config(&self) -> Result<String, SzError> {

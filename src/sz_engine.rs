@@ -1,6 +1,28 @@
 use sz_sdk::{SzEngine, SzError};
 
-pub struct SzEngineCore {}
+/// Core (local C library) implementation of [`sz_sdk::SzEngine`].
+pub struct SzEngineCore {
+    _instance_name: String,
+    _settings: String,
+    _config_id: i64,
+    _verbose_logging: i64,
+}
+
+impl SzEngineCore {
+    pub fn new(
+        instance_name: &str,
+        settings: &str,
+        config_id: i64,
+        verbose_logging: i64,
+    ) -> Self {
+        Self {
+            _instance_name: instance_name.to_string(),
+            _settings: settings.to_string(),
+            _config_id: config_id,
+            _verbose_logging: verbose_logging,
+        }
+    }
+}
 
 impl SzEngine for SzEngineCore {
     fn add_record(
@@ -142,7 +164,11 @@ impl SzEngine for SzEngineCore {
         todo!()
     }
 
-    fn get_record_preview(&self, _record_definition: &str, _flags: i64) -> Result<String, SzError> {
+    fn get_record_preview(
+        &self,
+        _record_definition: &str,
+        _flags: i64,
+    ) -> Result<String, SzError> {
         todo!()
     }
 
@@ -170,7 +196,11 @@ impl SzEngine for SzEngineCore {
         todo!()
     }
 
-    fn process_redo_record(&mut self, _redo_record: &str, _flags: i64) -> Result<String, SzError> {
+    fn process_redo_record(
+        &mut self,
+        _redo_record: &str,
+        _flags: i64,
+    ) -> Result<String, SzError> {
         todo!()
     }
 
