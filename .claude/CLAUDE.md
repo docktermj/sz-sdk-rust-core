@@ -23,7 +23,7 @@ This is the Rust equivalent of [sz-sdk-go-core](https://github.com/senzing-garag
 The `sz-sdk` crate defines 6 traits and an error enum. This crate provides `*Core` structs implementing each trait via FFI to the Senzing C library:
 
 | Module | Struct | Implements |
-|--------|--------|------------|
+| ------ | ------ | ---------- |
 | `sz_config.rs` | `SzConfigCore` | `SzConfig` (4 methods) |
 | `sz_config_manager.rs` | `SzConfigManagerCore` | `SzConfigManager` (10 methods) |
 | `sz_diagnostic.rs` | `SzDiagnosticCore` | `SzDiagnostic` (5 methods) |
